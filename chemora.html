@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemora — AI for Polymer R&D</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#06090b;--surface:#0b1117;--border:rgba(255,255,255,0.07);
+  --accent:#00e8a2;--accent-dim:rgba(0,232,162,0.1);
+  --text:#dde8e4;--muted:#5a7a70;--light:#8fa89f;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 1px 1px,rgba(0,232,162,0.055) 1px,transparent 0);background-size:48px 48px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;height:60px;padding:0 clamp(1.5rem,6vw,4rem);display:flex;align-items:center;justify-content:space-between;background:rgba(6,9,11,0.72);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-family:'DM Mono',monospace;font-size:.95rem;letter-spacing:.12em;color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:2.5rem}
+nav a{font-size:.82rem;color:var(--muted);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+nav a:hover{color:var(--text)}
+.nav-pill{padding:.38rem 1.1rem;border-radius:99px;border:1px solid rgba(0,232,162,0.28);color:var(--accent) !important;transition:background .2s !important}
+.nav-pill:hover{background:var(--accent-dim) !important}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7rem clamp(1.5rem,9vw,9rem) 5rem;position:relative;z-index:1}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.22em;color:var(--muted);margin-bottom:2.5rem}
+.hero h1{font-family:'Instrument Serif',serif;font-size:clamp(3.4rem,7.5vw,6.8rem);font-weight:400;line-height:1.0;letter-spacing:-0.01em;max-width:820px;margin-bottom:2rem;color:#e8f2ee}
+.hero h1 i{font-style:italic;color:var(--accent)}
+.hero-body{font-size:1.05rem;color:var(--light);max-width:430px;line-height:1.8;margin-bottom:3rem}
+.hero-actions{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;letter-spacing:.05em;padding:.65rem 1.6rem;border-radius:4px;text-decoration:none;transition:all .2s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.btn-main{background:var(--accent);color:#06090b;font-weight:500}
+.btn-main:hover{opacity:.85}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--light)}
+.btn-outline:hover{border-color:rgba(255,255,255,.18);color:var(--text)}
+section{position:relative;z-index:1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.5rem,5vw,3.5rem)}
+.how{padding:8rem 0 5rem}
+.how-header{margin-bottom:4.5rem}
+.section-tag{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.22em;color:var(--accent);margin-bottom:1.2rem}
+.how h2{font-family:'Instrument Serif',serif;font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.15;color:#e8f2ee;max-width:500px}
+.layers{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.layer{background:var(--bg);display:grid;grid-template-columns:180px 1fr;transition:background .25s}
+.layer:hover{background:var(--surface)}
+.layer-left{padding:2.75rem 2rem;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
+.layer-index{font-family:'DM Mono',monospace;font-size:3.5rem;font-weight:300;line-height:1;color:rgba(0,232,162,0.1)}
+.layer-stage{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.16em;color:var(--muted);margin-top:auto;padding-top:2rem}
+.layer-right{padding:2.75rem 2.5rem}
+.layer-name{font-size:1rem;font-weight:500;color:var(--text);margin-bottom:.55rem}
+.layer-desc{font-size:.9rem;color:var(--light);line-height:1.8;max-width:520px}
+.layer-tag{display:inline-block;margin-top:1.4rem;font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.12em;color:var(--muted);padding:.3rem .8rem;border:1px solid var(--border);border-radius:2px}
+.diff{padding:6rem 0}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:4rem}
+.diff-cell{background:var(--bg);padding:2.25rem 2rem;transition:background .25s}
+.diff-cell:hover{background:var(--surface)}
+.diff-num{font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.18em;color:var(--accent);margin-bottom:1.1rem}
+.diff-title{font-size:.93rem;font-weight:500;margin-bottom:.55rem;color:var(--text)}
+.diff-body{font-size:.87rem;color:var(--light);line-height:1.75}
+.team{padding:5rem 0 8rem}
+.team-row{display:flex;gap:4rem;flex-wrap:wrap;margin-top:3.5rem}
+.person-name{font-size:.92rem;font-weight:500;color:var(--text);margin-bottom:.2rem}
+.person-role{font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.15em;color:var(--muted)}
+.cta-band{position:relative;z-index:1;border-top:1px solid var(--border);padding:5.5rem clamp(1.5rem,9vw,9rem);display:flex;align-items:flex-end;justify-content:space-between;gap:3rem;flex-wrap:wrap}
+.cta-band h3{font-family:'Instrument Serif',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:400;line-height:1.15;color:#e8f2ee;margin-bottom:.9rem}
+.cta-band p{font-size:.88rem;color:var(--muted);max-width:380px;line-height:1.75}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:1.4rem clamp(1.5rem,5vw,3.5rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.12em;color:var(--muted)}
+.footer-copy{font-size:.74rem;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+@media(max-width:640px){
+  .layer{grid-template-columns:1fr}
+  .layer-left{border-right:none;border-bottom:1px solid var(--border);padding:1.75rem;flex-direction:row;align-items:center}
+  .layer-stage{padding:0 0 0 1rem;margin:0}
+  .layer-right{padding:1.75rem}
+  .diff-grid{grid-template-columns:1fr}
+  .cta-band{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">chemora</div>
+  <div class="nav-right">
+    <a href="#product">Product</a>
+    <a href="#team">Team</a>
+    <a href="#contact" class="nav-pill">Get in touch</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Pre-seed · 2026 · EU</p>
+  <h1>AI that thinks like<br>a <i>polymer chemist</i></h1>
+  <p class="hero-body">
+    A research co-pilot for polymer R&D — physics-informed, uncertainty-aware,
+    and built for how experiments actually fail.
+  </p>
+  <div class="hero-actions">
+    <a href="#product" class="btn btn-main">See how it works</a>
+    <a href="#contact" class="btn btn-outline">Talk to us</a>
+  </div>
+</div>
+
+<section class="how" id="product">
+  <div class="wrap">
+    <div class="how-header reveal">
+      <p class="section-tag">Product</p>
+      <h2>From first idea to scale-up, in one tool</h2>
+    </div>
+    <div class="layers reveal">
+      <div class="layer">
+        <div class="layer-left">
+          <div class="layer-index">01</div>
+          <div class="layer-stage">Early hypothesis</div>
+        </div>
+        <div class="layer-right">
+          <div class="layer-name">The Idea Engine</div>
+          <p class="layer-desc">Describe the material you need. Chemora maps the design space — which functional groups could work, the physics behind each, what's validated, what's open. It expands your search, not narrows it.</p>
+          <span class="layer-tag">MVP · 2 patents filed</span>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-left">
+          <div class="layer-index">02</div>
+          <div class="layer-stage">Simulation</div>
+        </div>
+        <div class="layer-right">
+          <div class="layer-name">The Virtual Reactor</div>
+          <p class="layer-desc">Simulate synthesis under real-world conditions — temperature gradients, mixing dynamics, impurities. Every prediction comes with a confidence interval so you know what to trust before running a single experiment.</p>
+          <span class="layer-tag">In development · Q1 2027</span>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-left">
+          <div class="layer-index">03</div>
+          <div class="layer-stage">Iteration</div>
+        </div>
+        <div class="layer-right">
+          <div class="layer-name">The Active Learning Loop</div>
+          <p class="layer-desc">Each real-world experiment feeds back into the model. Chemora suggests the next most informative test to run — so you converge on validated materials faster, with fewer experiments.</p>
+          <span class="layer-tag">Roadmap · 2027+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diff">
+  <div class="wrap">
+    <p class="section-tag reveal">What makes it different</p>
+    <div class="diff-grid reveal">
+      <div class="diff-cell">
+        <div class="diff-num">01</div>
+        <div class="diff-title">Built on physics, not just patterns</div>
+        <p class="diff-body">Most materials AI hits a wall with novel polymers — not enough data to train on. Chemora's physics-informed core works even when experimental precedent is sparse.</p>
+      </div>
+      <div class="diff-cell">
+        <div class="diff-num">02</div>
+        <div class="diff-title">Uncertainty you can act on</div>
+        <p class="diff-body">Every prediction includes a confidence interval and a physical explanation. You're not flying blind — you're making decisions with the right information.</p>
+      </div>
+      <div class="diff-cell">
+        <div class="diff-num">03</div>
+        <div class="diff-title">Designed for reality, not the clean lab</div>
+        <p class="diff-body">Most simulators model ideal conditions. Chemora accounts for impurities, mixing dynamics, and scale-up effects — the reasons experiments actually fail.</p>
+      </div>
+      <div class="diff-cell">
+        <div class="diff-num">04</div>
+        <div class="diff-title">Polymer-native from day one</div>
+        <p class="diff-body">Not a general platform retrofitted for polymers. The architecture, data model, and interface are built around how polymer researchers actually think and work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <p class="section-tag reveal">Team</p>
+    <div class="team-row reveal">
+      <div>
+        <div class="person-name">Pengcheng Yang</div>
+        <div class="person-role">Scientific Lead</div>
+      </div>
+      <div>
+        <div class="person-name">Runjie Huang</div>
+        <div class="person-role">Product Lead</div>
+      </div>
+      <div>
+        <div class="person-name">Qingyu Gan</div>
+        <div class="person-role">Modeling Lead</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band" id="contact">
+  <div>
+    <h3>Interested in working with us?</h3>
+    <p>We're working with our first academic partners and open to conversations with researchers, investors, and collaborators.</p>
+  </div>
+  <a href="mailto:hello@chem.ai" class="btn btn-main" style="flex-shrink:0">Get in touch ↗</a>
+</div>
+
+<footer>
+  <div class="footer-logo">chemora</div>
+  <div class="footer-copy">© 2026 Chemora · EU</div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in') })
+},{threshold:.08})
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el))
+</script>
+</body>
+</html>
